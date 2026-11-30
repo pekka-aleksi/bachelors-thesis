@@ -7,6 +7,8 @@ def fast_power(x, n, MOD=7):
 
     E = [0] + list(bin(n)[2:])
 
+    S = "".join(map(str, E))
+    #print(f"{S:0>64} python", x, n, MOD)
     l = [1 for _ in E]
 
     i = 1
