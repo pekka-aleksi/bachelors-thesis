@@ -1,7 +1,7 @@
 import collections
 
 
-def get_factors(n):
+def trial(n):
 
     factors = collections.Counter()
 

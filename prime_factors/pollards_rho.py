@@ -1,6 +1,8 @@
 import collections
 import math
 
+from prime_factors.trial_division import trial
+
 
 def g(x, modulo):
     return (x ** 2 + 1) % modulo
@@ -30,17 +32,20 @@ def find(n, trial_x=2):
 
 def get_factors(N):
 
+    raise Exception("Totally broken, do not use for now.")
+
     i = 2
 
     found_factors = collections.Counter()
     trial_x = 2
     retry = 0
 
-    while i*i <= N and retry < 10:
+    while i*i <= N and retry < 10 and N > 10_000:
 
         try:
             factor = find(n=N, trial_x=trial_x+retry)
 
+            retry = 0
             while N % factor == 0:
                 N //= factor
                 found_factors[factor] += 1
@@ -50,6 +55,10 @@ def get_factors(N):
 
         #print(N)
 
+
+    more_factors = trial(N)
+
+    found_factors = more_factors + found_factors
     # * retries for pollard's rho failure
 
     return found_factors
@@ -58,7 +67,7 @@ def get_factors(N):
 
 if __name__ == '__main__':
 
-    find(8051)
-    print(get_factors(8051))
+
+    print(get_factors(24))
     print("-"*80)
-    #print(get_factors(10403))
+    print(get_factors(10403))

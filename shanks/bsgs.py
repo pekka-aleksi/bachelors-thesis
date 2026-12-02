@@ -3,11 +3,11 @@ import time
 import ctypes
 
 from euclidean.eea import inverse
-from fastbin.exp import fast_power as pypower
+from fastbin.exp import fast_power
 
-cpp_dll = '../cpp/cmake-build-debug/cpp.dll'
-lib = ctypes.windll.LoadLibrary(name=cpp_dll)
-fast_power = lib.my_exp
+#cpp_dll = '../cpp/cmake-build-debug/cpp.dll'
+#lib = ctypes.windll.LoadLibrary(name=cpp_dll)
+#fast_power = lib.my_exp
 
 
 def bsgs(Y, g, N):
@@ -15,19 +15,19 @@ def bsgs(Y, g, N):
     start_time = time.time()
 
     sqrt_N = int(math.floor(math.sqrt(N - 1)))
-    d = {fast_power(g, i, N): i for i in range(1, sqrt_N + 1)}
+    d = {pow(g, i, N): i for i in range(1, sqrt_N + 1)}
     #d2 = {pypower(g, i, N): i for i in range(1, sqrt_N + 1)}
     #for a, a2 in zip(d, d2):
     #    assert a == a2
 
     g_inverse = inverse(g, N)
-    u = fast_power(g_inverse, sqrt_N, N)
+    u = pow(g_inverse, sqrt_N, N)
     #u2 = pypower(g_inverse, sqrt_N, N)
     #assert u == u2
 
     h = Y
     for j in range(1, sqrt_N + 1):
-        G = fast_power(u, j, N)
+        G = pow(u, j, N)
         #G2 = pypower(u, j, N)
 
         #assert G == G2, f"{G} != {G2} {type(G)} {type(G2)}"

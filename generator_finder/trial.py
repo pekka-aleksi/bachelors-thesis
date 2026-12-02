@@ -1,5 +1,5 @@
 from fastbin.exp import fast_power
-from prime_factors.trial_division import get_factors
+from prime_factors.trial_division import trial
 import collections
 
 
@@ -22,7 +22,7 @@ def totient(n):
 
 def find_generator_ZnZstar(N):
     groupsize = N - 1
-    primes = get_factors(groupsize)
+    primes = trial(groupsize)
 
     prime_results = collections.defaultdict(list)
 
